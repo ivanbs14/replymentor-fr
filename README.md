@@ -1,38 +1,54 @@
-# ReplyMentor Web
+# ReplyMentor — Frontend
 
-Frontend do ReplyMentor: Plataforma de assistência inteligente que utiliza IA generativa (LLMs), processamento de áudio e integração com APIs para analisar conversas, gerar respostas contextualizadas e apoiar interações profissionais.
+**AI-powered conversation assistant | Next.js · React · TypeScript**
 
-## Contexto do Projeto
+Interface web do ReplyMentor, um MVP que usa IA generativa (LLMs) e transcrição de áudio para analisar conversas e apoiar a geração de respostas contextualizadas em interações profissionais.
 
-- README raiz: `../README.md`
-- Documentacao funcional/tecnica: `../doc-reply-mentor/README.md`
+Backend: [ReplyMentor API](https://github.com/ivanbs14/replymentor-bk).
 
-## Stack
+## O que este projeto demonstra
 
-- Next.js 16
-- React 19
-- TypeScript
-- Zustand
-- TanStack Query
+- Next.js App Router e componentes React.
+- Fluxos de sessão, contexto e comunicação com uma API REST.
+- Gerenciamento de estado com Zustand e consultas assíncronas com TanStack Query.
+- Contratos TypeScript, tratamento de erros de API e de sessão.
+- Testes de componentes, contratos e fluxos críticos com Vitest, Testing Library e Playwright.
+- Workflow de CI no GitHub Actions com lint, cobertura, build e testes end-to-end.
 
-## Execucao Local
+## Arquitetura
+
+```text
+Usuário → Next.js / React
+          ↕ Estado (Zustand) e consultas (TanStack Query)
+          ↕ API REST
+          NestJS → Prisma / PostgreSQL
+                 → LLM (Gemini / OpenAI / Ollama)
+                 → Whisper (transcrição)
+```
+
+A interface consome a API; as integrações com os modelos são responsabilidade do backend.
+
+## Execução local
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Aplicacao em: `http://localhost:3000`
+Acesse http://localhost:3000. Inicie também o backend e configure a variável `NEXT_PUBLIC_API_BASE_URL` caso a API esteja em um endereço diferente de `http://localhost:3001`.
 
 ## Scripts
 
-```bash
-npm run dev
-npm run build
-npm run start
-npm run lint
-```
+| Comando | Finalidade |
+| --- | --- |
+| `npm run build` | Build |
+| `npm run lint` | Análise estática |
+| `npm test` | Testes Vitest |
+| `npm run test:coverage` | Cobertura |
+| `npm run test:e2e` | Testes Playwright |
 
-## Integracao com Backend
+Os testes end-to-end dependem da configuração do ambiente de teste.
 
-Este app consome a API do diretório `../replymentor-backend`.
+## Author
+
+[Ivan Barbosa — Full Stack Software Engineer](https://github.com/ivanbs14) · [LinkedIn](https://www.linkedin.com/in/ivanbarbosa2/)
